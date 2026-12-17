@@ -113,7 +113,7 @@ try {
     }
 } catch (PDOException $ex) {
     removeImage($newImage);
-    if ($ex->getCode() === '23000') fail('That model already exists.', 409);
+    if ($ex->getCode() === '23505') fail('That model already exists.', 409);
     error_log($ex->getMessage());
     fail('Database error. Is MySQL running and database.sql imported?', 500);
 }
